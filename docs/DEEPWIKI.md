@@ -65,7 +65,7 @@ Key properties:
 ## 2. Repository map
 
 ```text
-RAGforge/
+ragforge-native-platform/
 ├── src/ragforge/
 │   ├── api/
 │   │   ├── deps.py                # settings/repository dependencies, optional shared API key

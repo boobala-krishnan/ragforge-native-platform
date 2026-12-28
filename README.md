@@ -119,7 +119,7 @@ Installed versions above are the resolved versions from `uv.lock` on the build h
 ## Project Structure
 
 ```text
-RAGforge/
+ragforge-native-platform/
 ├── src/ragforge/
 │   ├── api/                     ← FastAPI routes, Pydantic schemas, middleware, error envelope
 │   │   ├── health.py            #   GET /health, GET /ready (cached/coalesced DB probe)
