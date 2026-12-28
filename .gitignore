@@ -1,0 +1,36 @@
+# Environment / secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Local runtime data and generated media intermediates
+data/
+storage/
+media/build/
+*.db
+*.sqlite3
+*.log
+
+# OS / IDE
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

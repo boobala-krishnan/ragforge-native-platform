@@ -1,0 +1,93 @@
+services:
+  db:
+    # Digest pinned to the verified pgvector PostgreSQL 17 image.
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ragforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ragforge}
+      POSTGRES_DB: ${POSTGRES_DB:-ragforge}
+    volumes:
+      - ragforge_pgdata:/var/lib/postgresql/data
+    ports:
+      # Bound to localhost for host-side Alembic/integration-test tooling only.
+      # Remove this mapping for any shared deployment.
+      - "127.0.0.1:${RAGFORGE_DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ragforge} -d ${POSTGRES_DB:-ragforge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # Database port is intentionally not published; the API reaches it on the
+    # internal Compose network. For host-side tooling, publish to 127.0.0.1 only.
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    # Load optional local overrides (limits, provider base URLs/keys, retrieval
+    # settings, etc.) from .env when present. Required=false keeps the
+    # fresh-checkout Compose quickstart working without a .env file.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Always use the Compose-internal db service. Do not interpolate the
+      # host-oriented RAGFORGE_DATABASE_URL from .env here: values like
+      # localhost:5433 refer to the host and are unreachable from inside the
+      # container (entrypoint migrations would fail). This mapping takes
+      # precedence over env_file, and uses the same POSTGRES_* credentials as
+      # the db service below.
+      RAGFORGE_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ragforge}:${POSTGRES_PASSWORD:-ragforge}@db:5432/${POSTGRES_DB:-ragforge}
+      RAGFORGE_ENVIRONMENT: ${RAGFORGE_ENVIRONMENT:-development}
+      RAGFORGE_API_KEY: ${RAGFORGE_API_KEY:-}
+      RAGFORGE_EMBEDDING_PROVIDER: ${RAGFORGE_EMBEDDING_PROVIDER:-fake}
+      RAGFORGE_EMBEDDING_MODEL: ${RAGFORGE_EMBEDDING_MODEL:-fake-hash-v1}
+      RAGFORGE_EMBEDDING_DIMENSION: ${RAGFORGE_EMBEDDING_DIMENSION:-1536}
+      RAGFORGE_EMBEDDING_API_KEY: ${RAGFORGE_EMBEDDING_API_KEY:-}
+      RAGFORGE_LLM_PROVIDER: ${RAGFORGE_LLM_PROVIDER:-fake}
+      RAGFORGE_LLM_MODEL: ${RAGFORGE_LLM_MODEL:-fake-grounded-v1}
+      RAGFORGE_LLM_API_KEY: ${RAGFORGE_LLM_API_KEY:-}
+      RAGFORGE_LOG_FORMAT: ${RAGFORGE_LOG_FORMAT:-json}
+      RAGFORGE_DB_STATEMENT_TIMEOUT_MS: ${RAGFORGE_DB_STATEMENT_TIMEOUT_MS:-15000}
+      RAGFORGE_DB_POOL_SIZE: ${RAGFORGE_DB_POOL_SIZE:-10}
+      RAGFORGE_DB_MAX_OVERFLOW: ${RAGFORGE_DB_MAX_OVERFLOW:-10}
+      RAGFORGE_DB_POOL_TIMEOUT_SECONDS: ${RAGFORGE_DB_POOL_TIMEOUT_SECONDS:-10}
+      RAGFORGE_REQUEST_BODY_TIMEOUT_SECONDS: ${RAGFORGE_REQUEST_BODY_TIMEOUT_SECONDS:-30}
+      RAGFORGE_READINESS_CACHE_SECONDS: ${RAGFORGE_READINESS_CACHE_SECONDS:-1}
+      RAGFORGE_PARSER_TIMEOUT_SECONDS: ${RAGFORGE_PARSER_TIMEOUT_SECONDS:-30}
+      RAGFORGE_REQUEST_RATE_LIMIT_PER_MINUTE: ${RAGFORGE_REQUEST_RATE_LIMIT_PER_MINUTE:-240}
+      RAGFORGE_REQUEST_RATE_LIMIT_BURST: ${RAGFORGE_REQUEST_RATE_LIMIT_BURST:-120}
+      RAGFORGE_REQUEST_GLOBAL_RATE_LIMIT_PER_MINUTE: ${RAGFORGE_REQUEST_GLOBAL_RATE_LIMIT_PER_MINUTE:-1200}
+      RAGFORGE_REQUEST_GLOBAL_RATE_LIMIT_BURST: ${RAGFORGE_REQUEST_GLOBAL_RATE_LIMIT_BURST:-300}
+      RAGFORGE_MAX_CONCURRENT_REQUESTS: ${RAGFORGE_MAX_CONCURRENT_REQUESTS:-64}
+      RAGFORGE_MAX_CONCURRENT_INGESTIONS: ${RAGFORGE_MAX_CONCURRENT_INGESTIONS:-2}
+      RAGFORGE_MAX_CONCURRENT_EVALUATIONS: ${RAGFORGE_MAX_CONCURRENT_EVALUATIONS:-1}
+      RAGFORGE_INGESTION_MAX_PENDING: ${RAGFORGE_INGESTION_MAX_PENDING:-8}
+      RAGFORGE_EVALUATION_MAX_PENDING: ${RAGFORGE_EVALUATION_MAX_PENDING:-8}
+      RAGFORGE_REAP_STALE_TASKS_ON_STARTUP: ${RAGFORGE_REAP_STALE_TASKS_ON_STARTUP:-true}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ragforge_uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    # /tmp holds Starlette/python-multipart upload spool files; 64m only fits a
+    # couple of maximum-size concurrent uploads. 256m supports modest concurrency
+    # while mem_limit caps the blast radius (lower max_upload_bytes and/or
+    # max_concurrent_requests for smaller hosts; see README memory notes).
+    tmpfs:
+      - /tmp:size=256m
+    mem_limit: 1g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    restart: unless-stopped
+
+volumes:
+  ragforge_pgdata:
+  ragforge_uploads:

@@ -1,0 +1,1487 @@
+{
+  "baseline": {
+    "name": "fake_baseline",
+    "generated_at": "2026-12-24T02:35:23.139251+00:00",
+    "note": "Deterministic fake-provider smoke baseline over the checked-in sample corpus. Not a semantic retrieval or answer-quality benchmark; RAGAS LLM-judged metrics are not evaluated.",
+    "providers": {
+      "embedding_provider": "fake",
+      "embedding_model": "fake-hash-v1",
+      "llm_provider": "fake",
+      "llm_model": "fake-grounded-v1"
+    }
+  },
+  "run_id": "df2b5df1-8762-4730-9371-7dbcf3919e9f",
+  "status": "completed",
+  "dataset_name": "sample",
+  "dataset_version": "1.0.0",
+  "config": {
+    "ragas": {
+      "requested": false
+    },
+    "dataset": {
+      "name": "sample",
+      "sha256": "09f3f718568a14b31e3a570d670a1ae4571fbbe56ad38644424045a07e7a555e",
+      "version": "1.0.0",
+      "description": "Small RAGForge smoke dataset over the sample documents in evaluation/samples (document-filename labels).",
+      "sample_count": 7,
+      "source_format": "json"
+    },
+    "chunking": {
+      "strategy": "recursive",
+      "tokenizer": "approx-word-punct-v1",
+      "chunk_size": 400,
+      "chunk_overlap": 60
+    },
+    "k_values": [
+      1,
+      3,
+      5
+    ],
+    "retrieval": {
+      "rrf_k": 60,
+      "top_k": 5,
+      "filters": {
+        "document_ids": [
+          "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+          "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+          "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+          "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+          "dae7e040-467e-4a4b-be0b-7fbe9f8a9553"
+        ]
+      },
+      "reranker": "none",
+      "strategy": "vector",
+      "min_similarity": null,
+      "embedding_model": "fake-hash-v1",
+      "embedding_provider": "fake",
+      "hybrid_candidate_k": 20,
+      "rerank_candidate_k": 20,
+      "embedding_dimension": 1536
+    },
+    "timestamp": "2026-12-24T02:35:22.883692+00:00",
+    "generation": {
+      "model": "fake-grounded-v1",
+      "provider": "fake",
+      "max_tokens": 700,
+      "temperature": 0.0,
+      "prompt_version": "grounded-v1"
+    },
+    "evaluation_type": "both"
+  },
+  "results": {
+    "run_id": "df2b5df1-8762-4730-9371-7dbcf3919e9f",
+    "dataset": {
+      "name": "sample",
+      "version": "1.0.0",
+      "description": "Small RAGForge smoke dataset over the sample documents in evaluation/samples (document-filename labels).",
+      "source_format": "json",
+      "sample_count": 7,
+      "sha256": "09f3f718568a14b31e3a570d670a1ae4571fbbe56ad38644424045a07e7a555e"
+    },
+    "evaluation_type": "both",
+    "metrics_kind": {
+      "retrieval": "deterministic",
+      "generation_deterministic": "deterministic"
+    },
+    "retrieval": {
+      "metrics_kind": "deterministic",
+      "label_modes": {
+        "document": 7
+      },
+      "k_values": [
+        1,
+        3,
+        5
+      ],
+      "aggregate": {
+        "1": {
+          "recall": {
+            "mean": 0.857143,
+            "defined": 7,
+            "total": 7
+          },
+          "precision": {
+            "mean": 0.857143,
+            "defined": 7,
+            "total": 7
+          },
+          "hit_rate": {
+            "mean": 0.857143,
+            "defined": 7,
+            "total": 7
+          },
+          "mrr": {
+            "mean": 0.857143,
+            "defined": 7,
+            "total": 7
+          },
+          "ndcg": {
+            "mean": 0.857143,
+            "defined": 7,
+            "total": 7
+          }
+        },
+        "3": {
+          "recall": {
+            "mean": 1.0,
+            "defined": 7,
+            "total": 7
+          },
+          "precision": {
+            "mean": 0.333333,
+            "defined": 7,
+            "total": 7
+          },
+          "hit_rate": {
+            "mean": 1.0,
+            "defined": 7,
+            "total": 7
+          },
+          "mrr": {
+            "mean": 0.928571,
+            "defined": 7,
+            "total": 7
+          },
+          "ndcg": {
+            "mean": 0.947276,
+            "defined": 7,
+            "total": 7
+          }
+        },
+        "5": {
+          "recall": {
+            "mean": 1.0,
+            "defined": 7,
+            "total": 7
+          },
+          "precision": {
+            "mean": 0.2,
+            "defined": 7,
+            "total": 7
+          },
+          "hit_rate": {
+            "mean": 1.0,
+            "defined": 7,
+            "total": 7
+          },
+          "mrr": {
+            "mean": 0.928571,
+            "defined": 7,
+            "total": 7
+          },
+          "ndcg": {
+            "mean": 0.947276,
+            "defined": 7,
+            "total": 7
+          }
+        }
+      },
+      "per_query": [
+        {
+          "id": "q1",
+          "question": "Which database and vector extension does RAGForge use?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "ragforge_architecture.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.31372795268630416,
+              "score_type": "cosine_similarity",
+              "distance": 0.6862720473136958,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.22792117166049353,
+              "score_type": "cosine_similarity",
+              "distance": 0.7720788283395065,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.1594482105312598,
+              "score_type": "cosine_similarity",
+              "distance": 0.8405517894687402,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.11322770535001514,
+              "score_type": "cosine_similarity",
+              "distance": 0.8867722946499849,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.07039848599420362,
+              "score_type": "cosine_similarity",
+              "distance": 0.9296015140057964,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 18.35
+        },
+        {
+          "id": "q2",
+          "question": "How is the vector retrieval score calculated from cosine distance?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "retrieval_guide.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.4753826841940104,
+              "score_type": "cosine_similarity",
+              "distance": 0.5246173158059896,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.2938428310705077,
+              "score_type": "cosine_similarity",
+              "distance": 0.7061571689294923,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17837652564048767,
+              "score_type": "cosine_similarity",
+              "distance": 0.8216234743595123,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.11224270535962033,
+              "score_type": "cosine_similarity",
+              "distance": 0.8877572946403797,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.0,
+              "score_type": "cosine_similarity",
+              "distance": 1.0,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 12.58
+        },
+        {
+          "id": "q3",
+          "question": "What happens when sources were retrieved but no valid citation remains in the answer?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "citations_guide.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.4966850724832781,
+              "score_type": "cosine_similarity",
+              "distance": 0.5033149275167219,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.14062011428119114,
+              "score_type": "cosine_similarity",
+              "distance": 0.8593798857188089,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.1292191522848103,
+              "score_type": "cosine_similarity",
+              "distance": 0.8707808477151897,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.08559209873605655,
+              "score_type": "cosine_similarity",
+              "distance": 0.9144079012639434,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.07114680214486147,
+              "score_type": "cosine_similarity",
+              "distance": 0.9288531978551385,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 13.61
+        },
+        {
+          "id": "q4",
+          "question": "Which endpoints check liveness and database readiness?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "operations_guide.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.24365796874934353,
+              "score_type": "cosine_similarity",
+              "distance": 0.7563420312506565,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.20123355399670195,
+              "score_type": "cosine_similarity",
+              "distance": 0.798766446003298,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.1704573038629268,
+              "score_type": "cosine_similarity",
+              "distance": 0.8295426961370732,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.15051829221953705,
+              "score_type": "cosine_similarity",
+              "distance": 0.849481707780463,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.1210455072549288,
+              "score_type": "cosine_similarity",
+              "distance": 0.8789544927450712,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 13.0
+        },
+        {
+          "id": "q5",
+          "question": "Is the LLM provider called when retrieval returns zero sources?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "citations_guide.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.41977549850271656,
+              "score_type": "cosine_similarity",
+              "distance": 0.5802245014972834,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.23769135699816735,
+              "score_type": "cosine_similarity",
+              "distance": 0.7623086430018327,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17837652564048767,
+              "score_type": "cosine_similarity",
+              "distance": 0.8216234743595123,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.028060676339905055,
+              "score_type": "cosine_similarity",
+              "distance": 0.971939323660095,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": -0.05063696729054956,
+              "score_type": "cosine_similarity",
+              "distance": 1.0506369672905496,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 9.99
+        },
+        {
+          "id": "q6",
+          "question": "Which document formats can be uploaded and ingested?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "ragforge_architecture.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.34510070190734,
+              "score_type": "cosine_similarity",
+              "distance": 0.65489929809266,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17094086620035376,
+              "score_type": "cosine_similarity",
+              "distance": 0.8290591337996462,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.1173308114606626,
+              "score_type": "cosine_similarity",
+              "distance": 0.8826691885393374,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.11322770197556631,
+              "score_type": "cosine_similarity",
+              "distance": 0.8867722980244337,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.10629880633641542,
+              "score_type": "cosine_similarity",
+              "distance": 0.8937011936635846,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 1.0,
+              "precision": 1.0,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 1.0,
+              "ndcg": 1.0
+            }
+          },
+          "retrieval_latency_ms": 10.38
+        },
+        {
+          "id": "q7",
+          "question": "How is a stored chunk matched to the configured embedding model during retrieval?",
+          "label_mode": "document",
+          "document_label_field": "filename",
+          "relevant": [
+            "retrieval_guide.txt"
+          ],
+          "retrieved": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.2945339469472752,
+              "score_type": "cosine_similarity",
+              "distance": 0.7054660530527248,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.2710098189717428,
+              "score_type": "cosine_similarity",
+              "distance": 0.7289901810282572,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17879605293273926,
+              "score_type": "cosine_similarity",
+              "distance": 0.8212039470672607,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.12305420625532926,
+              "score_type": "cosine_similarity",
+              "distance": 0.8769457937446707,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.0444115599814523,
+              "score_type": "cosine_similarity",
+              "distance": 0.9555884400185477,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "metrics": {
+            "1": {
+              "recall": 0.0,
+              "precision": 0.0,
+              "hit_rate": 0.0,
+              "mrr": 0.0,
+              "ndcg": 0.0
+            },
+            "3": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "hit_rate": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575
+            },
+            "5": {
+              "recall": 1.0,
+              "precision": 0.2,
+              "hit_rate": 1.0,
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575
+            }
+          },
+          "retrieval_latency_ms": 13.48
+        }
+      ]
+    },
+    "generation": {
+      "deterministic": {
+        "metrics_kind": "deterministic",
+        "samples": 7,
+        "abstained_samples": 0,
+        "abstention_rate": 0.0,
+        "answered_samples": 7,
+        "llm_calls": 7,
+        "samples_with_invalid_citations": 0,
+        "invalid_citation_markers": 0,
+        "avg_citations_per_answer": 2.0,
+        "avg_total_latency_ms": 14.67
+      },
+      "ragas": {
+        "evaluated": false,
+        "metrics_kind": "llm_judged",
+        "reason": "not_requested"
+      },
+      "per_query": [
+        {
+          "id": "q1",
+          "question": "Which database and vector extension does RAGForge use?",
+          "expected_answer": "RAGForge uses PostgreSQL with the pgvector extension.",
+          "answer": "Based on the provided evidence, RAGForge is a modular monolith built with FastAPI, PostgreSQL with the pgvector extension, SQLAlchemy 2.x, and Alembic migrations. Documents can be uploaded in PDF, DOCX, TXT, Markdown, HTML, and CSV... [1]. Additionally, GET /health is the liveness endpoint and GET /ready checks database readiness. Configuration uses environment variables prefixed with RAGFORGE_, and secrets are kept in SecretStr values and never logged. The... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.31372795268630416,
+              "score_type": "cosine_similarity",
+              "distance": 0.6862720473136958,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.22792117166049353,
+              "score_type": "cosine_similarity",
+              "distance": 0.7720788283395065,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.1594482105312598,
+              "score_type": "cosine_similarity",
+              "distance": 0.8405517894687402,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.11322770535001514,
+              "score_type": "cosine_similarity",
+              "distance": 0.8867722946499849,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.07039848599420362,
+              "score_type": "cosine_similarity",
+              "distance": 0.9296015140057964,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.71,
+            "prompt_tokens": 786,
+            "completion_tokens": 101
+          },
+          "total_latency_ms": 20.35
+        },
+        {
+          "id": "q2",
+          "question": "How is the vector retrieval score calculated from cosine distance?",
+          "expected_answer": "The vector score is cosine similarity, computed as 1 minus cosine distance, and the raw distance is also returned.",
+          "answer": "Based on the provided evidence, Vector retrieval embeds the query and searches indexed chunks with pgvector using cosine distance. The reported vector score is cosine similarity, computed as 1 minus cosine distance, and the raw... [1]. Additionally, Grounded answers must cite retrieved sources using bracketed numbers such as [1] and [2]. Each citation number maps to one retrieved source, and citations are validated against the retrieved evidence... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.4753826841940104,
+              "score_type": "cosine_similarity",
+              "distance": 0.5246173158059896,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.2938428310705077,
+              "score_type": "cosine_similarity",
+              "distance": 0.7061571689294923,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17837652564048767,
+              "score_type": "cosine_similarity",
+              "distance": 0.8216234743595123,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.11224270535962033,
+              "score_type": "cosine_similarity",
+              "distance": 0.8877572946403797,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.0,
+              "score_type": "cosine_similarity",
+              "distance": 1.0,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.62,
+            "prompt_tokens": 788,
+            "completion_tokens": 91
+          },
+          "total_latency_ms": 14.17
+        },
+        {
+          "id": "q3",
+          "question": "What happens when sources were retrieved but no valid citation remains in the answer?",
+          "expected_answer": "The answer fails closed to a standard abstention with no citations.",
+          "answer": "Based on the provided evidence, Grounded answers must cite retrieved sources using bracketed numbers such as [1] and [2]. Each citation number maps to one retrieved source, and citations are validated against the retrieved evidence... [1]. Additionally, Vector retrieval embeds the query and searches indexed chunks with pgvector using cosine distance. The reported vector score is cosine similarity, computed as 1 minus cosine distance, and the raw... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.4966850724832781,
+              "score_type": "cosine_similarity",
+              "distance": 0.5033149275167219,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.14062011428119114,
+              "score_type": "cosine_similarity",
+              "distance": 0.8593798857188089,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.1292191522848103,
+              "score_type": "cosine_similarity",
+              "distance": 0.8707808477151897,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.08559209873605655,
+              "score_type": "cosine_similarity",
+              "distance": 0.9144079012639434,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.07114680214486147,
+              "score_type": "cosine_similarity",
+              "distance": 0.9288531978551385,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.91,
+            "prompt_tokens": 792,
+            "completion_tokens": 91
+          },
+          "total_latency_ms": 15.76
+        },
+        {
+          "id": "q4",
+          "question": "Which endpoints check liveness and database readiness?",
+          "expected_answer": "GET /health is liveness and GET /ready checks database readiness.",
+          "answer": "Based on the provided evidence, GET /health is the liveness endpoint and GET /ready checks database readiness. Configuration uses environment variables prefixed with RAGFORGE_, and secrets are kept in SecretStr values and never logged. The... [1]. Additionally, RAGForge is a modular monolith built with FastAPI, PostgreSQL with the pgvector extension, SQLAlchemy 2.x, and Alembic migrations. Documents can be uploaded in PDF, DOCX, TXT, Markdown, HTML, and CSV... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.24365796874934353,
+              "score_type": "cosine_similarity",
+              "distance": 0.7563420312506565,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.20123355399670195,
+              "score_type": "cosine_similarity",
+              "distance": 0.798766446003298,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.1704573038629268,
+              "score_type": "cosine_similarity",
+              "distance": 0.8295426961370732,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.15051829221953705,
+              "score_type": "cosine_similarity",
+              "distance": 0.849481707780463,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.1210455072549288,
+              "score_type": "cosine_similarity",
+              "distance": 0.8789544927450712,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.62,
+            "prompt_tokens": 785,
+            "completion_tokens": 101
+          },
+          "total_latency_ms": 14.32
+        },
+        {
+          "id": "q5",
+          "question": "Is the LLM provider called when retrieval returns zero sources?",
+          "expected_answer": "No. The LLM provider is not called and the response abstains.",
+          "answer": "Based on the provided evidence, Grounded answers must cite retrieved sources using bracketed numbers such as [1] and [2]. Each citation number maps to one retrieved source, and citations are validated against the retrieved evidence... [1]. Additionally, Vector retrieval embeds the query and searches indexed chunks with pgvector using cosine distance. The reported vector score is cosine similarity, computed as 1 minus cosine distance, and the raw... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.41977549850271656,
+              "score_type": "cosine_similarity",
+              "distance": 0.5802245014972834,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.23769135699816735,
+              "score_type": "cosine_similarity",
+              "distance": 0.7623086430018327,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17837652564048767,
+              "score_type": "cosine_similarity",
+              "distance": 0.8216234743595123,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.028060676339905055,
+              "score_type": "cosine_similarity",
+              "distance": 0.971939323660095,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": -0.05063696729054956,
+              "score_type": "cosine_similarity",
+              "distance": 1.0506369672905496,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.65,
+            "prompt_tokens": 788,
+            "completion_tokens": 91
+          },
+          "total_latency_ms": 11.44
+        },
+        {
+          "id": "q6",
+          "question": "Which document formats can be uploaded and ingested?",
+          "expected_answer": "PDF, DOCX, TXT, Markdown, HTML, and CSV.",
+          "answer": "Based on the provided evidence, RAGForge is a modular monolith built with FastAPI, PostgreSQL with the pgvector extension, SQLAlchemy 2.x, and Alembic migrations. Documents can be uploaded in PDF, DOCX, TXT, Markdown, HTML, and CSV... [1]. Additionally, GET /health is the liveness endpoint and GET /ready checks database readiness. Configuration uses environment variables prefixed with RAGFORGE_, and secrets are kept in SecretStr values and never logged. The... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.34510070190734,
+              "score_type": "cosine_similarity",
+              "distance": 0.65489929809266,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17094086620035376,
+              "score_type": "cosine_similarity",
+              "distance": 0.8290591337996462,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.1173308114606626,
+              "score_type": "cosine_similarity",
+              "distance": 0.8826691885393374,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.11322770197556631,
+              "score_type": "cosine_similarity",
+              "distance": 0.8867722980244337,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.10629880633641542,
+              "score_type": "cosine_similarity",
+              "distance": 0.8937011936635846,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.59,
+            "prompt_tokens": 786,
+            "completion_tokens": 101
+          },
+          "total_latency_ms": 11.73
+        },
+        {
+          "id": "q7",
+          "question": "How is a stored chunk matched to the configured embedding model during retrieval?",
+          "expected_answer": "Chunks embedded with a different embedding model or dimension are filtered out in the database query.",
+          "answer": "Based on the provided evidence, Grounded answers must cite retrieved sources using bracketed numbers such as [1] and [2]. Each citation number maps to one retrieved source, and citations are validated against the retrieved evidence... [1]. Additionally, Vector retrieval embeds the query and searches indexed chunks with pgvector using cosine distance. The reported vector score is cosine similarity, computed as 1 minus cosine distance, and the raw... [2].",
+          "abstained": false,
+          "abstention_reason": null,
+          "citations": [
+            {
+              "source_number": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "page": null,
+              "section": null
+            },
+            {
+              "source_number": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "page": null,
+              "section": null
+            }
+          ],
+          "invalid_citations": [],
+          "sources": [
+            {
+              "rank": 1,
+              "chunk_id": "4f992cf3-a5c7-49d1-8711-293126c88c33",
+              "document_id": "d8e4eb9f-8858-43d6-97ce-c90d443452ba",
+              "filename": "citations_guide.txt",
+              "score": 0.2945339469472752,
+              "score_type": "cosine_similarity",
+              "distance": 0.7054660530527248,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 2,
+              "chunk_id": "38aab050-d1db-469b-a354-a6c1a8fa54cf",
+              "document_id": "dae7e040-467e-4a4b-be0b-7fbe9f8a9553",
+              "filename": "retrieval_guide.txt",
+              "score": 0.2710098189717428,
+              "score_type": "cosine_similarity",
+              "distance": 0.7289901810282572,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 3,
+              "chunk_id": "57c435fa-28b1-4189-b744-9208f421e976",
+              "document_id": "2bc7afef-b8bd-4693-9049-d2cac46b46c7",
+              "filename": "operations_guide.txt",
+              "score": 0.17879605293273926,
+              "score_type": "cosine_similarity",
+              "distance": 0.8212039470672607,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 4,
+              "chunk_id": "65d44ddf-cc0a-4a51-9a2a-d725166f2bef",
+              "document_id": "766a3b6f-e8a4-4444-bae7-3b370232caf0",
+              "filename": "ragforge_architecture.txt",
+              "score": 0.12305420625532926,
+              "score_type": "cosine_similarity",
+              "distance": 0.8769457937446707,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2e12745e-0cfc-4935-a66a-e816af4e6665",
+              "document_id": "d3e40687-5a3c-4d8d-9b96-1dce1af95be9",
+              "filename": "distractor_cooking.txt",
+              "score": 0.0444115599814523,
+              "score_type": "cosine_similarity",
+              "distance": 0.9555884400185477,
+              "rerank_score": null,
+              "retrieval_source": "vector"
+            }
+          ],
+          "generation": {
+            "provider": "fake",
+            "model": "fake-grounded-v1",
+            "called": true,
+            "latency_ms": 0.74,
+            "prompt_tokens": 791,
+            "completion_tokens": 91
+          },
+          "total_latency_ms": 14.9
+        }
+      ]
+    },
+    "total_latency_ms": 122.16
+  },
+  "report_markdown": "# RAGForge Evaluation Report\n\n- **Run ID:** df2b5df1-8762-4730-9371-7dbcf3919e9f\n- **Status:** completed\n- **Dataset:** sample (version 1.0.0)\n- **Queries:** 7\n- **Evaluation type:** both\n- **Embedding:** fake / fake-hash-v1 (dimension 1536)\n- **Chunking:** recursive (chunk_size=400, chunk_overlap=60, tokenizer=approx-word-punct-v1)\n- **Retrieval:** strategy=vector, top_k=5, min_similarity=None, reranker=none, hybrid_candidate_k=20, rrf_k=60, rerank_candidate_k=20\n- **Generation:** provider=fake, model=fake-grounded-v1, prompt_version=grounded-v1\n- **RAGAS requested:** no\n- **Total latency (ms):** 122.16\n\n> Note: this run used the deterministic fake embedding and generation provider(s). Results are a repeatable pipeline smoke baseline, not a claim about semantic retrieval or answer quality.\n\n## Retrieval metrics (deterministic)\n\nMeans across queries at each K. Precision@K uses K as the denominator; duplicate retrieved identifiers are deduplicated by first rank. `(defined/total)` is shown when some queries have no defined value.\n\n| K | Recall@{k} | Precision@{k} | Hit Rate@{k} | MRR@{k} | NDCG@{k} |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 0.8571 | 0.8571 | 0.8571 | 0.8571 | 0.8571 |\n| 3 | 1.0000 | 0.3333 | 1.0000 | 0.9286 | 0.9473 |\n| 5 | 1.0000 | 0.2000 | 1.0000 | 0.9286 | 0.9473 |\n\nLabel modes: document=7.\n\nPer-query ranked results and metric values are in the machine-readable results.\n\n## Generation signals (deterministic)\n\nThese signals are deterministic bookkeeping, not LLM quality judgements.\n\n| Signal | Value |\n| --- | --- |\n| Samples | 7 |\n| Abstained samples | 0 (rate 0.0000) |\n| LLM calls | 7 |\n| Samples with invalid citation markers | 0 |\n| Invalid citation markers (total) | 0 |\n| Average citations per answered sample | 2.0000 |\n| Average total latency (ms) | 14.67 |\n\n### RAGAS metrics (LLM-judged)\n\nRAGAS metrics were not evaluated for this run (not_requested).\n\n## Notes\n\n- Deterministic metrics are computed locally from labels and are reproducible for the recorded configuration.\n- LLM-judged RAGAS metrics (when present) are separated from deterministic signals. The run config records adapter/transport/package version and best-effort evaluator identity; verify evaluator requirements against the installed RAGAS version.\n- Do not claim quality improvements without comparable runs using the same dataset and configuration.\n"
+}

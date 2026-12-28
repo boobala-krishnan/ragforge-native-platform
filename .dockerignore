@@ -1,0 +1,24 @@
+# Files not needed inside the runtime image
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+data/
+storage/
+media/
+*.log
+tests/
+opencode_rag_agent_definitions/
+.opencode/
+.github/
+*.md
+!README.md

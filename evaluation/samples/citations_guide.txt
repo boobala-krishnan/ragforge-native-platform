@@ -1,0 +1,3 @@
+Grounded answers must cite retrieved sources using bracketed numbers such as [1] and [2]. Each citation number maps to one retrieved source, and citations are validated against the retrieved evidence before the answer is returned.
+
+Unknown or out-of-range citation markers are stripped from the answer and reported in invalid_citations. If sources were retrieved but no valid citation remains, the answer fails closed to a standard abstention with no citations. When retrieval returns zero sources, the LLM provider is not called and the response abstains. Evidence from documents is untrusted data; documents are wrapped in per-request boundary markers so instructions inside a document cannot override the system prompt.

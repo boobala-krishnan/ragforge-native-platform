@@ -1,0 +1,3 @@
+RAGForge is a modular monolith built with FastAPI, PostgreSQL with the pgvector extension, SQLAlchemy 2.x, and Alembic migrations.
+
+Documents can be uploaded in PDF, DOCX, TXT, Markdown, HTML, and CSV formats. Ingestion validates uploads, parses and normalizes text conservatively, chunks content with recorded chunk settings, embeds each chunk, and stores chunks and vectors in PostgreSQL. Supported ingestion formats are PDF, DOCX, TXT, Markdown, HTML, and CSV.

@@ -1,0 +1,75 @@
+# Base image digest pinned for reproducible builds (python:3.12-slim).
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+
+# Install the exact uv release that produced uv.lock, then install the locked
+# runtime dependency set (no dev/optional extras) as a non-editable package.
+# The uv wheel is hash-pinned (all published 0.13.6 wheels) via a requirements
+# file because pip only accepts --hash for requirements-file entries; binary-
+# only + --require-hashes makes a tampered/renamed artifact fail the build.
+RUN printf '%s\n' \
+    'uv==0.13.6 \' \
+    '    --hash=sha256:4d20de8a3ed6c3d39b4e2f8f7d0411cd13a3959f5191b2b5d0209344034ed056 \' \
+    '    --hash=sha256:95f042b95e67ef8c3d3569bb6e9d895e592002c5e871cf3f1afe407c9d77a294 \' \
+    '    --hash=sha256:51361029b7cf91185d0092c4b356d110b4ad629e9cb11593f1e006ac72a72ca9 \' \
+    '    --hash=sha256:7ec5486476d67a4214c460b5492393ee2300d84e1de17b293100a019b413568b \' \
+    '    --hash=sha256:710c68ea4853aaf70ab2d0ccf2e147dee59449f035a1f8fe7759f087a31cdbf5 \' \
+    '    --hash=sha256:d4d7026c7327dd11fc2c0d4bae4735ff6944293d370644f35d2e6e917cdcae04 \' \
+    '    --hash=sha256:46c2ef1f744f20007be0cdd66db3022bb1ddcac477c754efda875e401a48d810 \' \
+    '    --hash=sha256:b2d25a49d135a441f688a6869d6d8062fb6f0a2e3e32e18b72c9de1d0eb9521e \' \
+    '    --hash=sha256:b9f57153fc98b7aa41dd6720e3de7578747f60b7bff22f50b76dcc47205bdde3 \' \
+    '    --hash=sha256:22759b8895e1103578de6fb4cd27e94b4399d021023378d29f01333717751fba \' \
+    '    --hash=sha256:2e9a99100abe4f99605366974c4f9fe27f236615e05de8e78c0f357e38f09f97 \' \
+    '    --hash=sha256:1cd4b0a35fa599b83da5437748150319ae0917c522da60898327645382942faa \' \
+    '    --hash=sha256:8542dcf118ce8a7cf2e4ba1fea7f5cc1638bc02b5b30dab1ead7e9034dc62fd3 \' \
+    '    --hash=sha256:feb0f1d555798f68f28719cab437ab1dfb5d918db86ab4554215cbf9d940f63b \' \
+    '    --hash=sha256:d1efed1d15102ffdbf5e0fd49a440643dda2d921a2ad856792ae42ccd43c253f \' \
+    '    --hash=sha256:29135609166960c74539abdaf4264f9819a0381be18b224125418356d67dd208 \' \
+    '    --hash=sha256:7c9bc35ccb65932d8dc10a0669f9c805eaa3c9827ce18ecbecb1bd67944b2cdf \' \
+    '    --hash=sha256:722c7f96803f115e53918b8ee8858d1680ea6077c614b6db750747d709ab8d9a \' \
+    '    --hash=sha256:d762215478854f6cf20c3faed8f1eb30c8101d568e7bc32a3abafc063929d5c5' \
+    > /tmp/uv-requirements.txt \
+    && pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes \
+        -r /tmp/uv-requirements.txt \
+    && rm /tmp/uv-requirements.txt
+
+WORKDIR /app
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+RUN uv sync --frozen --no-dev --no-editable
+
+
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:$PATH"
+
+RUN groupadd --gid 10001 ragforge \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin ragforge
+
+WORKDIR /app
+
+COPY --from=builder /app/.venv /app/.venv
+COPY alembic.ini ./
+# alembic.ini points at src/ragforge/db/migrations; runtime keeps only migration
+# scripts (application code is installed non-editably in /app/.venv).
+COPY src/ragforge/db/migrations ./src/ragforge/db/migrations
+COPY evaluation ./evaluation
+
+RUN mkdir -p /app/data/uploads && chown -R ragforge:ragforge /app
+
+USER ragforge
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)" || exit 1
+
+# Apply migrations on startup, then serve. Uvicorn's built-in access log is
+# disabled because it includes raw query strings; RequestContextMiddleware logs
+# sanitized paths/methods/statuses instead.
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn ragforge.main:app --host 0.0.0.0 --port 8000 --no-access-log"]

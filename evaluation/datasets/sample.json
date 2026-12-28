@@ -1,0 +1,53 @@
+{
+  "name": "sample",
+  "version": "1.0.0",
+  "description": "Small RAGForge smoke dataset over the sample documents in evaluation/samples (document-filename labels).",
+  "metadata": {
+    "labels": "relevant_document_filenames",
+    "corpus": "evaluation/samples"
+  },
+  "samples": [
+    {
+      "id": "q1",
+      "question": "Which database and vector extension does RAGForge use?",
+      "expected_answer": "RAGForge uses PostgreSQL with the pgvector extension.",
+      "relevant_document_filenames": ["ragforge_architecture.txt"]
+    },
+    {
+      "id": "q2",
+      "question": "How is the vector retrieval score calculated from cosine distance?",
+      "expected_answer": "The vector score is cosine similarity, computed as 1 minus cosine distance, and the raw distance is also returned.",
+      "relevant_document_filenames": ["retrieval_guide.txt"]
+    },
+    {
+      "id": "q3",
+      "question": "What happens when sources were retrieved but no valid citation remains in the answer?",
+      "expected_answer": "The answer fails closed to a standard abstention with no citations.",
+      "relevant_document_filenames": ["citations_guide.txt"]
+    },
+    {
+      "id": "q4",
+      "question": "Which endpoints check liveness and database readiness?",
+      "expected_answer": "GET /health is liveness and GET /ready checks database readiness.",
+      "relevant_document_filenames": ["operations_guide.txt"]
+    },
+    {
+      "id": "q5",
+      "question": "Is the LLM provider called when retrieval returns zero sources?",
+      "expected_answer": "No. The LLM provider is not called and the response abstains.",
+      "relevant_document_filenames": ["citations_guide.txt"]
+    },
+    {
+      "id": "q6",
+      "question": "Which document formats can be uploaded and ingested?",
+      "expected_answer": "PDF, DOCX, TXT, Markdown, HTML, and CSV.",
+      "relevant_document_filenames": ["ragforge_architecture.txt"]
+    },
+    {
+      "id": "q7",
+      "question": "How is a stored chunk matched to the configured embedding model during retrieval?",
+      "expected_answer": "Chunks embedded with a different embedding model or dimension are filtered out in the database query.",
+      "relevant_document_filenames": ["retrieval_guide.txt"]
+    }
+  ]
+}

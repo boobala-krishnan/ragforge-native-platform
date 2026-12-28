@@ -1,0 +1,3 @@
+Vector retrieval embeds the query and searches indexed chunks with pgvector using cosine distance. The reported vector score is cosine similarity, computed as 1 minus cosine distance, and the raw distance is returned alongside the score.
+
+Chunks embedded with a different embedding model or dimension are filtered out in the database query. Metadata filters such as document IDs, filenames, and chunk metadata are applied inside the SQL query; documents that are not indexed are never returned. Lexical search uses PostgreSQL full-text ranking with ts_rank_cd.
