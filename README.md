@@ -60,9 +60,6 @@ This project is not a chatbot wrapper around a black box. It is a **modular mono
 
 ## Explainer Videos
 
-Two rendered explainer videos are committed under [`media/`](media/) (not needed at runtime):
-
-- [`media/how-rag-works-3b1b.mp4`](media/how-rag-works-3b1b.mp4) — how Retrieval-Augmented Generation works (built with [`media/render_rag_explainer.py`](media/render_rag_explainer.py))
 - [`media/how-ragforge-works-3b1b.mp4`](media/how-ragforge-works-3b1b.mp4) — how the RAGForge pipeline works end to end (built with [`media/render_ragforge_pipeline.py`](media/render_ragforge_pipeline.py))
 
 ---
